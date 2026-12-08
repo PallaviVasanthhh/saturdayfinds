@@ -11,7 +11,15 @@
   }
 
   var SF = window.SF = {
-    list: function (name) { return read(KEYS[name], []); },
+    list: function (name) {
+      /* Ignore ids that are not in the catalogue any more, and sold pieces in the bag. */
+      var l = read(KEYS[name], []);
+      if (name === "orders" || !window.PRODUCTS) return l;
+      var sold = name === "bag" ? read(KEYS.sold, []) : [];
+      return l.filter(function (id) {
+        return window.PRODUCTS.some(function (p) { return p.id === id; }) && sold.indexOf(id) === -1;
+      });
+    },
     has: function (name, id) { return SF.list(name).indexOf(id) !== -1; },
     add: function (name, id) {
       var l = SF.list(name);
