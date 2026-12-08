@@ -1,5 +1,5 @@
 /* Sample stock. Replace with the shop's real pieces.
-   Photos are free-licence images from Unsplash; see credits.html. */
+   Photos are free Unsplash stock images used as placeholders. */
 window.PRODUCTS = [
   { id: 1, name: "Dark denim jacket with cord collar", category: "Denim", type: "jacket", size: "M", price: 1400, condition: "Good", image: "images/denim-jacket.jpg", tint: "#898a8e", measure: "Chest 108 cm, length 60 cm", note: "Dark rinse denim with a corduroy collar and two chest pockets." },
   { id: 2, name: "Washed blue denim jacket", category: "Denim", type: "jacket", size: "L", price: 1200, condition: "Well loved", image: "images/washed-jacket.jpg", tint: "#dfdfdf", measure: "Chest 116 cm, length 62 cm", note: "Soft, faded denim with a fleece collar." },
