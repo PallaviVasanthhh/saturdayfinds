@@ -1,6 +1,6 @@
 # SaturdayFinds
 
-Website for SaturdayFinds, a thrift clothing store. Designed and built by Pallavi Vasanth as the final project for the Web Design course at IIM Bangalore (BBA DBE).
+Website for SaturdayFinds, a thrift clothing store. Designed and built by Pallavi V as the final project for the Web Design course at IIM Bangalore (BBA DBE).
 
 Live site: https://pallavivasanthhh.github.io/saturdayfinds/
 
