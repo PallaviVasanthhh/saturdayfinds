@@ -382,8 +382,10 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 [hidden] { display: none !important; }
 
 /* Sample story tag and four-step row */
-.story-quote.sample { transform: rotate(1deg); background: var(--mint); }
-.story-quote.sample p { font-family: var(--font-body); font-size: 1.05rem; line-height: 1.5; }
+.story-quote.testimonial { transform: rotate(1deg); background: var(--mint); margin: 0; }
+.story-quote.testimonial blockquote { margin: 0; }
+.story-quote.testimonial p { font-family: var(--font-body); font-size: 1.02rem; line-height: 1.5; }
+.story-quote.testimonial p + p { margin-top: .75rem; }
 .sample-tag { display: inline-block; margin-bottom: .6rem; padding: .15rem .6rem; font-size: .8rem; font-weight: 700; background: var(--white); border: var(--line); border-radius: 999px; }
 @media (min-width: 900px) { .steps-4 { grid-template-columns: repeat(4, 1fr); } }
 .prose h2 { margin-bottom: .85rem; }
