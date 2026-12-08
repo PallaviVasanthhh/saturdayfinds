@@ -1,9 +1,10 @@
-/* Home page: the four pieces hanging on the rail. */
+/* Home page: four pieces stuck on the hero. */
 (function () {
-  var rail = document.getElementById("rail");
+  var box = document.getElementById("collage");
   var picks = [13, 4, 1, 7].map(SF.product).filter(Boolean);
-  rail.innerHTML = picks.map(function (p) {
-    return '<a class="rail-item" href="shop.html" aria-label="' + p.name + ', ' + SF.money(p.price) + '">' +
-      '<figure><span class="garment">' + garmentHTML(p) + '</span><span class="price">' + SF.money(p.price) + '</span></figure></a>';
+  box.innerHTML = picks.map(function (p) {
+    return '<a class="collage-item" href="shop.html" aria-label="' + p.name + ', ' + SF.money(p.price) + '">' +
+      '<span class="garment" style="--tint:' + p.tint + '">' + garmentHTML(p) +
+      '<span class="price">' + SF.money(p.price) + '</span><span class="one-of-one">1 of 1</span></span></a>';
   }).join("");
 })();
