@@ -10,17 +10,22 @@ Plain HTML, CSS and a little JavaScript. No frameworks, no build step.
 
 - `index.html`: home
 - `shop.html`: catalogue with search, filters, sorting and a detail popup
-- `about.html`: about the store and what the condition labels mean
+- `about.html`: the story behind the shop, how pieces are prepared, condition labels
 - `contact.html`: contact form, sell or donate form, visit details
 - `login.html`: demo login
-- `bag.html`: bag and saved pieces, and a link to checkout
+- `bag.html`: bag and saved pieces
+- `checkout.html`: single-page demo checkout (UPI, card or pay at the shop)
+- `order.html`: order confirmation and earlier demo orders
+- `credits.html`: photo credits
 
 ## Files
 
 - `css/styles.css`: all styles
-- `js/products.js`: sample stock and the garment drawings
+- `js/products.js`: sample stock
 - `js/main.js`: mobile menu, bag and saved lists, login state
-- `js/shop.js`, `js/bag.js`, `js/forms.js`, `js/home.js`: page scripts
+- `js/validate.js`: shared form checks
+- `js/shop.js`, `js/bag.js`, `js/checkout.js`, `js/orders.js`, `js/forms.js`, `js/home.js`: page scripts
+- `images/`: clothing photos
 
 ## Notes
 
