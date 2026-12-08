@@ -26,4 +26,4 @@ Plain HTML, CSS and a little JavaScript. No frameworks, no build step.
 
 The stock, prices and login are samples. The login accepts any email and a password of 4 or more characters, and nothing is sent to a server. Bag, saved pieces and login live in the browser's local storage.
 
-To use a real photo for a piece, add `image: "images/photo.jpg"` to its entry in `js/products.js`.
+Clothing photos are free Unsplash images in `images/`, credited in [CREDITS.md](CREDITS.md) and on `credits.html`. They are illustrative, not the shop's real stock. To change a piece photo, edit its `image` path in `js/products.js`.
