@@ -1,6 +1,6 @@
 /* Shared: mobile menu, bag and saved lists, demo login state. */
 (function () {
-  var KEYS = { bag: "sf_bag", saved: "sf_saved", user: "sf_user" };
+  var KEYS = { bag: "sf_bag", saved: "sf_saved", user: "sf_user", sold: "sf_sold", orders: "sf_orders" };
 
   function read(key, fallback) {
     try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
@@ -26,6 +26,19 @@
     user: function () { return read(KEYS.user, null); },
     login: function (user) { write(KEYS.user, user); SF.refresh(); },
     logout: function () { try { localStorage.removeItem(KEYS.user); } catch (e) {} SF.refresh(); },
+    isSold: function (id) { return SF.list("sold").indexOf(id) !== -1; },
+    orders: function () { return read(KEYS.orders, []); },
+    placeOrder: function (order) {
+      var all = SF.orders(); all.unshift(order); write(KEYS.orders, all);
+      var sold = SF.list("sold");
+      order.items.forEach(function (i) { if (sold.indexOf(i.id) === -1) sold.push(i.id); });
+      write(KEYS.sold, sold);
+      var bag = SF.list("bag").filter(function (id) { return order.items.every(function (i) { return i.id !== id; }); });
+      write(KEYS.bag, bag);
+      var saved = SF.list("saved").filter(function (id) { return order.items.every(function (i) { return i.id !== id; }); });
+      write(KEYS.saved, saved);
+      SF.refresh();
+    },
     money: function (n) { return "₹" + n.toLocaleString("en-IN"); },
     product: function (id) {
       return (window.PRODUCTS || []).filter(function (p) { return p.id === id; })[0];
@@ -36,6 +49,8 @@
         el.textContent = n; el.setAttribute("data-count-value", n);
       });
       var u = SF.user();
+      var hasOrders = SF.orders().length > 0;
+      document.querySelectorAll("[data-when='orders']").forEach(function (el) { el.hidden = !hasOrders; });
       document.querySelectorAll("[data-when='in']").forEach(function (el) { el.hidden = !u; });
       document.querySelectorAll("[data-when='out']").forEach(function (el) { el.hidden = !!u; });
       document.querySelectorAll("[data-user-name]").forEach(function (el) { el.textContent = u ? u.name : ""; });

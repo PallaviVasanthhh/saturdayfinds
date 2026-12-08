@@ -6,6 +6,7 @@
     size: document.getElementById("size"),
     price: document.getElementById("price"),
     sort: document.getElementById("sort"),
+    hideSold: document.getElementById("hide-sold"),
     chips: document.getElementById("chips"),
     grid: document.getElementById("grid"),
     count: document.getElementById("result-count"),
@@ -41,6 +42,7 @@
     var list = all.filter(function (p) {
       if (state.category !== "All" && p.category !== state.category) return false;
       if (size && p.size !== size) return false;
+      if (els.hideSold.checked && SF.isSold(p.id)) return false;
       if (q && (p.name + " " + p.category + " " + p.condition).toLowerCase().indexOf(q) === -1) return false;
       if (price) {
         var parts = price.split("-"), lo = +parts[0], hi = +parts[1];
@@ -56,17 +58,24 @@
   }
 
   function card(p) {
-    var inBag = SF.has("bag", p.id), saved = SF.has("saved", p.id);
-    return '<li class="product" data-id="' + p.id + '">' +
-      '<button type="button" class="product-open" data-open="' + p.id + '" aria-label="View ' + p.name + ', ' + SF.money(p.price) + '">' +
-        '<span class="garment" style="--tint:' + p.tint + '">' + garmentHTML(p) + '<span class="price">' + SF.money(p.price) + '</span></span>' +
+    var inBag = SF.has("bag", p.id), saved = SF.has("saved", p.id), sold = SF.isSold(p.id);
+    return '<li class="product' + (sold ? ' is-sold' : '') + '" data-id="' + p.id + '">' +
+      '<button type="button" class="product-open" data-open="' + p.id + '" aria-label="View ' + p.name + ', ' + SF.money(p.price) + (sold ? ', sold' : '') + '">' +
+        '<span class="garment" style="--tint:' + p.tint + '">' + garmentHTML(p) + stickers(p) + '</span>' +
         '<span class="product-name">' + p.name + '</span>' +
         '<span class="product-meta"><span class="dot ' + dotClass(p.condition) + '"></span>' + p.condition + ' · ' + (p.size === "Free" ? "One size" : "Size " + p.size) + '</span>' +
       '</button>' +
       '<div class="product-actions">' +
-        '<button type="button" class="btn btn-small' + (inBag ? " btn-ghost" : "") + '" data-bag="' + p.id + '">' + (inBag ? "In your bag" : "Add to bag") + '</button>' +
+        (sold ? '<button type="button" class="btn btn-small" disabled>Sold</button>' :
+          '<button type="button" class="btn btn-small' + (inBag ? " btn-ghost" : "") + '" data-bag="' + p.id + '">' + (inBag ? "In your bag" : "Add to bag") + '</button>') +
         '<button type="button" class="heart" data-save="' + p.id + '" aria-pressed="' + saved + '" aria-label="' + (saved ? "Remove " : "Save ") + p.name + (saved ? " from saved" : " for later") + '">' + heartIcon() + '</button>' +
       '</div></li>';
+  }
+
+  function stickers(p) {
+    var sold = SF.isSold(p.id);
+    return '<span class="price">' + SF.money(p.price) + '</span>' +
+      (sold ? '<span class="sold-sticker"><span>Sold</span></span>' : '<span class="one-of-one">1 of 1</span>');
   }
 
   function dotClass(c) { return c === "Like new" ? "dot-new" : c === "Good" ? "dot-good" : "dot-loved"; }
@@ -80,7 +89,7 @@
   }
 
   function resetAll() {
-    els.q.value = ""; els.size.value = ""; els.price.value = ""; els.sort.value = "new";
+    els.q.value = ""; els.size.value = ""; els.price.value = ""; els.sort.value = "new"; els.hideSold.checked = false;
     state.category = "All";
     syncChips(); render();
   }
@@ -95,7 +104,7 @@
     var b = e.target.closest(".chip"); if (!b) return;
     state.category = b.getAttribute("data-cat"); syncChips(); render();
   });
-  [els.q, els.size, els.price, els.sort].forEach(function (el) {
+  [els.q, els.size, els.price, els.sort, els.hideSold].forEach(function (el) {
     el.addEventListener(el === els.q ? "input" : "change", render);
   });
   els.reset.forEach(function (b) { b.addEventListener("click", resetAll); });
@@ -110,20 +119,20 @@
     els.dialog.querySelector(".detail-close").focus();
   }
   function detailHTML(p) {
-    var inBag = SF.has("bag", p.id), saved = SF.has("saved", p.id);
+    var inBag = SF.has("bag", p.id), saved = SF.has("saved", p.id), sold = SF.isSold(p.id);
     return '<div class="detail-grid">' +
-      '<div class="detail-img" style="--tint:' + p.tint + '"><span class="garment">' + garmentHTML(p) + '</span></div>' +
-      '<div class="detail-body">' +
+      '<div class="detail-img' + (sold ? ' is-sold' : '') + '" style="--tint:' + p.tint + '"><span class="garment">' + garmentHTML(p) + (sold ? '<span class="sold-sticker"><span>Sold</span></span>' : '<span class="one-of-one">1 of 1</span>') + '</span></div>' +
+      '<div class="detail-body" data-pid="' + p.id + '">' +
         '<button type="button" class="detail-close" aria-label="Close">×</button>' +
         '<h2 id="detail-title">' + p.name + '</h2>' +
-        '<p><span class="price">' + SF.money(p.price) + '</span></p>' +
+        '<p><span class="price price-inline">' + SF.money(p.price) + '</span></p>' +
         '<p>' + p.note + '</p>' +
         '<dl><dt>Condition</dt><dd><span class="dot ' + dotClass(p.condition) + '"></span> ' + p.condition + '</dd>' +
         '<dt>Size</dt><dd>' + (p.size === "Free" ? "One size" : p.size) + '</dd>' +
         '<dt>Measures</dt><dd>' + p.measure + '</dd>' +
         '<dt>Category</dt><dd>' + (catLabel[p.category] || p.category) + '</dd></dl>' +
         '<div class="detail-actions">' +
-          '<button type="button" class="btn" data-bag="' + p.id + '">' + (inBag ? "Remove from bag" : "Add to bag") + '</button>' +
+          (sold ? '<button type="button" class="btn" disabled>Sold</button>' : '<button type="button" class="btn" data-bag="' + p.id + '">' + (inBag ? "Remove from bag" : "Add to bag") + '</button>') +
           '<button type="button" class="btn btn-ghost" data-save="' + p.id + '">' + (saved ? "Saved" : "Save for later") + '</button>' +
         '</div></div></div>';
   }
@@ -156,7 +165,7 @@
     window.scrollTo(0, scroll);
     if (sel) { var again = els.grid.querySelector(sel); if (again) again.focus(); }
     if (els.dialog.open) {
-      var id = SF.product(+(els.body.querySelector("[data-bag]") || {getAttribute: function () {}}).getAttribute("data-bag"));
+      var id = SF.product(+(els.body.querySelector("[data-pid]") || {getAttribute: function () {}}).getAttribute("data-pid"));
       if (id) {
         var focused = document.activeElement && document.activeElement.getAttribute("data-bag") ? "bag" : (document.activeElement && document.activeElement.getAttribute("data-save") ? "save" : "");
         els.body.innerHTML = detailHTML(id);
