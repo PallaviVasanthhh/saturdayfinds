@@ -1,46 +1,6 @@
 /* Login, contact and sell/donate forms. All client side: nothing is sent or stored on a server. */
 (function () {
-  var messages = {
-    name: "Enter your name.",
-    email: "Enter an email address like name@example.com.",
-    password: "Use at least 4 characters.",
-    message: "Write a short message so we know how to help.",
-    what: "Tell us what you'd like to hand over.",
-    items: "Choose roughly how many pieces."
-  };
-
-  function setError(field, text) {
-    var wrap = field.closest(".field");
-    var err = wrap.querySelector(".error");
-    wrap.classList.toggle("invalid", !!text);
-    field.setAttribute("aria-invalid", text ? "true" : "false");
-    err.textContent = text || "";
-  }
-
-  function check(field) {
-    var value = field.value.trim(), text = "";
-    if (field.required && !value) text = messages[field.name] || "This field is required.";
-    else if (field.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) text = messages.email;
-    else if (field.name === "password" && value.length < 4) text = messages.password;
-    setError(field, text);
-    return !text;
-  }
-
-  function wire(form, onValid) {
-    var fields = Array.prototype.slice.call(form.querySelectorAll("input[name], select[name], textarea[name]"))
-      .filter(function (f) { return f.type !== "radio"; });
-    fields.forEach(function (f) {
-      f.addEventListener("blur", function () { if (f.value) check(f); });
-      f.addEventListener("input", function () { if (f.closest(".field").classList.contains("invalid")) check(f); });
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var firstBad = null;
-      fields.forEach(function (f) { if (!check(f) && !firstBad) firstBad = f; });
-      if (firstBad) { firstBad.focus(); return; }
-      onValid(form);
-    });
-  }
+  var wire = SFForm.wire;
 
   function showNotice(form, title, text) {
     var box = form.querySelector(".notice");
@@ -76,8 +36,8 @@
   });
 
   var user = window.SF && SF.user();
-  var prefill = document.querySelectorAll("[data-prefill='name']");
-  if (user) prefill.forEach(function (i) { i.value = user.name; });
-  var prefillEmail = document.querySelectorAll("[data-prefill='email']");
-  if (user) prefillEmail.forEach(function (i) { i.value = user.email; });
+  if (user) {
+    document.querySelectorAll("[data-prefill='name']").forEach(function (i) { i.value = user.name; });
+    document.querySelectorAll("[data-prefill='email']").forEach(function (i) { i.value = user.email; });
+  }
 })();
