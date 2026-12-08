@@ -1,0 +1,29 @@
+# SaturdayFinds
+
+Website for SaturdayFinds, a thrift clothing store. Built as the final project for the Web Design course at IIM Bangalore (BBA DBE).
+
+Live site: https://pallavivasanthhh.github.io/saturdayfinds/
+
+Plain HTML, CSS and a little JavaScript. No frameworks, no build step.
+
+## Pages
+
+- `index.html`: home
+- `shop.html`: catalogue with search, filters, sorting and a detail popup
+- `about.html`: about the store and what the condition labels mean
+- `contact.html`: contact form, sell or donate form, visit details
+- `login.html`: demo login
+- `bag.html`: bag and saved pieces, with a demo reserve step
+
+## Files
+
+- `css/styles.css`: all styles
+- `js/products.js`: sample stock and the garment drawings
+- `js/main.js`: mobile menu, bag and saved lists, login state
+- `js/shop.js`, `js/bag.js`, `js/forms.js`, `js/home.js`: page scripts
+
+## Notes
+
+The stock, prices and login are samples. The login accepts any email and a password of 4 or more characters, and nothing is sent to a server. Bag, saved pieces and login live in the browser's local storage.
+
+To use a real photo for a piece, add `image: "images/photo.jpg"` to its entry in `js/products.js`.
